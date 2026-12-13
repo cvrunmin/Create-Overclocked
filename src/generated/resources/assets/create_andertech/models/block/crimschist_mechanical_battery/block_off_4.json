@@ -1,0 +1,6 @@
+{
+  "parent": "create_andertech:block/crimschist_mechanical_battery/block",
+  "textures": {
+    "side": "create_andertech:block/mechanical_battery/side_off_4"
+  }
+}

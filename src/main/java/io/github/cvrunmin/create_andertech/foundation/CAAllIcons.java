@@ -27,6 +27,9 @@ public class CAAllIcons extends AllIcons {
     public static CAAllIcons I_INGREDIENTS = newRow();
     public static CAAllIcons I_INGREDIENTS_AND_PRODUCT = next();
     public static CAAllIcons I_PRODUCT = next();
+    public static CAAllIcons I_DISCHARGE_EFFICIENT = next();
+    public static CAAllIcons I_DISCHARGE_BALANCE = next();
+    public static CAAllIcons I_DISCHARGE_PERFORMANCE = next();
 
     public CAAllIcons(int x, int y) {
         super(x, y);

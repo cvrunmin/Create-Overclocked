@@ -21,6 +21,8 @@ import com.simibubi.create.content.kinetics.simpleRelays.CogwheelBlockItem;
 import com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedCogCTBehaviour;
 import com.simibubi.create.content.processing.AssemblyOperatorBlockItem;
 import com.simibubi.create.foundation.data.*;
+import com.simibubi.create.infrastructure.config.AllConfigs;
+import com.simibubi.create.infrastructure.config.CServer;
 import com.tterrag.registrate.builders.ItemBuilder;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import com.tterrag.registrate.util.nullness.NonNullFunction;
@@ -39,6 +41,7 @@ import io.github.cvrunmin.create_andertech.content.fluids.infusion_vat.InfusionV
 import io.github.cvrunmin.create_andertech.content.fluids.pump.CrimschistPumpBlock;
 import io.github.cvrunmin.create_andertech.content.fluids.tank.CrimschistFluidTankBlock;
 import io.github.cvrunmin.create_andertech.content.fluids.tank.CrimschistFluidTankItem;
+import io.github.cvrunmin.create_andertech.content.kinetics.battery.CrimschistMechanicalBatteryBlock;
 import io.github.cvrunmin.create_andertech.content.kinetics.belt.OCBeltBlock;
 import io.github.cvrunmin.create_andertech.content.kinetics.chainDrive.CrimschistChainDriveBlock;
 import io.github.cvrunmin.create_andertech.content.kinetics.crafter.ChronenditeMechanicalCrafterBlock;
@@ -115,7 +118,7 @@ public class AllBlocks {
             .properties(p -> p.mapColor(MapColor.METAL).forceSolidOff())
             .transform(TagGen.pickaxeOnly())
             .blockstate(BlockStateGen.axisBlockProvider(false))
-            .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> 0))
+            .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> BlockStressValues.getImpact(com.simibubi.create.AllBlocks.SHAFT.get())))
             .onRegister(CreateRegistrate.blockModel(() -> BracketedKineticBlockModel::new))
             .simpleItem()
             .register();
@@ -125,8 +128,7 @@ public class AllBlocks {
             .initialProperties(SharedProperties::stone)
             .properties(p -> p.sound(SoundType.WOOD)
                     .mapColor(MapColor.DIRT))
-//            .transform(CStress.setNoImpact())
-            .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> 0))
+            .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> BlockStressValues.getImpact(com.simibubi.create.AllBlocks.COGWHEEL.get())))
             .transform(axeOrPickaxe())
             .blockstate(BlockStateGen.axisBlockProvider(false))
             .onRegister(CreateRegistrate.blockModel(() -> BracketedKineticBlockModel::new))
@@ -140,8 +142,7 @@ public class AllBlocks {
                     .properties(p -> p.sound(SoundType.WOOD)
                             .mapColor(MapColor.DIRT))
                     .transform(axeOrPickaxe())
-//                    .transform(CStress.setNoImpact())
-                    .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> 0))
+                    .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> BlockStressValues.getImpact(com.simibubi.create.AllBlocks.LARGE_COGWHEEL.get())))
                     .blockstate(BlockStateGenerators.textureOverrideAxisBlockProvider(false, "create", "large_cogwheel", Map.ofEntries(
                         Map.entry("0", ResourceLocation.fromNamespaceAndPath(CreateAndertech.MODID, "block/crimschist_cogwheel_axis")),
                         Map.entry("3", ResourceLocation.fromNamespaceAndPath(CreateAndertech.MODID, "block/crimschist_axis_top")),
@@ -213,7 +214,7 @@ public class AllBlocks {
             .initialProperties(SharedProperties::stone)
             .properties(p -> p.noOcclusion()
                     .mapColor(MapColor.WARPED_NYLIUM))
-            .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> 0))
+            .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> BlockStressValues.getImpact(com.simibubi.create.AllBlocks.GEARBOX.get())))
             .transform(axeOrPickaxe())
             .onRegister(CreateRegistrate.connectedTextures(() -> new EncasedCTBehaviour(CAAllSpriteShifts.CRIMSCHIST_CASING)))
             .onRegister(CreateRegistrate.casingConnectivity((block, cc) -> cc.make(block, CAAllSpriteShifts.CRIMSCHIST_CASING,
@@ -247,7 +248,7 @@ public class AllBlocks {
             .properties(p -> p.noOcclusion()
                     .mapColor(MapColor.PODZOL))
             .addLayer(() -> RenderType::cutoutMipped)
-            .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> 0))
+            .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> BlockStressValues.getImpact(com.simibubi.create.AllBlocks.CLUTCH.get())))
             .transform(axeOrPickaxe())
             .blockstate((c, p) -> BlockStateGen.axisBlock(c, p, AssetLookupWithParent.forPowered(c, p, "create", "clutch",
                     Map.ofEntries(
@@ -277,7 +278,7 @@ public class AllBlocks {
             .properties(p -> p.noOcclusion()
                     .mapColor(MapColor.PODZOL))
             .addLayer(() -> RenderType::cutoutMipped)
-            .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> 0))
+            .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> BlockStressValues.getImpact(com.simibubi.create.AllBlocks.GEARSHIFT.get())))
             .transform(axeOrPickaxe())
             .blockstate((c, p) -> BlockStateGen.axisBlock(c, p, AssetLookupWithParent.forPowered(c, p, "create", "gearshift",
                     Map.ofEntries(
@@ -308,7 +309,7 @@ public class AllBlocks {
                     .properties(p -> p.noOcclusion()
                             .mapColor(MapColor.PODZOL))
                     .addLayer(() -> RenderType::cutoutMipped)
-                    .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> 0))
+                    .onRegister(block -> BlockStressValues.IMPACTS.register(block, CAAllConfigs.BLACKBOX_DIFFERENTIAL_IMPACT::get))
                     .transform(axeOrPickaxe())
                     .onRegister(CreateRegistrate.connectedTextures(() -> new EncasedCTBehaviour(CAAllSpriteShifts.CRIMSCHIST_CASING)))
                     .onRegister(CreateRegistrate.casingConnectivity((block, cc) -> cc.make(block, CAAllSpriteShifts.CRIMSCHIST_CASING,
@@ -325,7 +326,7 @@ public class AllBlocks {
                     .initialProperties(SharedProperties::stone)
                     .properties(p -> p.noOcclusion()
                             .mapColor(MapColor.PODZOL))
-                    .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> 0))
+                    .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> BlockStressValues.getImpact(com.simibubi.create.AllBlocks.ENCASED_CHAIN_DRIVE.get())))
                     .transform(axeOrPickaxe())
                     .blockstate((c, p) -> new BlockStateGenerators.ChainDrive(
                             (state, suffix) -> {
@@ -361,7 +362,7 @@ public class AllBlocks {
             .addLayer(() -> RenderType::cutoutMipped)
             .transform(axeOrPickaxe())
             .blockstate(new BlockStateGenerators.Belt()::generate)
-            .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> 0))
+            .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> BlockStressValues.getImpact(com.simibubi.create.AllBlocks.BELT.get())))
             .transform(displaySource(AllDisplaySources.ITEM_NAMES))
             .onRegister(CreateRegistrate.blockModel(() -> BeltModel::new))
             .clientExtension(() -> OCBeltBlock.RenderProperties::new)
@@ -377,7 +378,7 @@ public class AllBlocks {
                     .transform(pickaxeOnly())
                     .blockstate(new BlockStateGenerators.Motor()::generate)
                     .onRegister(BlockStressValues.setGeneratorSpeed(Constants.MAX_OVERCLOCKING_SPEED, true))
-                    .onRegister(block -> BlockStressValues.CAPACITIES.register(block, () -> 131072.0))
+                    .onRegister(block -> BlockStressValues.CAPACITIES.register(block, CAAllConfigs.CREATIVE_OC_MOTOR_CAPACITY::get))
                     .item()
                     .properties(p -> p.rarity(Rarity.EPIC))
                     .transform(tempCustomItemModel(ResourceLocation.fromNamespaceAndPath("create", "block/creative_motor/item"), Map.ofEntries(
@@ -397,7 +398,7 @@ public class AllBlocks {
             )))
             .addLayer(() -> RenderType::cutoutMipped)
             .transform(axeOrPickaxe())
-            .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> 2.0))
+            .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> BlockStressValues.getImpact(com.simibubi.create.AllBlocks.ENCASED_FAN.get())))
             .item()
             .transform(tempCustomItemModel(ResourceLocation.fromNamespaceAndPath("create", "block/encased_fan/item"), Map.ofEntries(
                     Map.entry("axis", ResourceLocation.fromNamespaceAndPath(CreateAndertech.MODID, "block/crimschist_axis")),
@@ -420,7 +421,7 @@ public class AllBlocks {
             )))
             .addLayer(() -> RenderType::cutoutMipped)
             .transform(axeOrPickaxe())
-            .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> 2.0))
+            .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> BlockStressValues.getImpact(com.simibubi.create.AllBlocks.ENCASED_FAN.get())))
             .item()
             .transform(tempCustomItemModel(ResourceLocation.fromNamespaceAndPath("create", "block/encased_fan/item"), Map.ofEntries(
                     Map.entry("axis", ResourceLocation.fromNamespaceAndPath(CreateAndertech.MODID, "block/crimschist_axis")),
@@ -445,7 +446,7 @@ public class AllBlocks {
                             Map.entry("spruce_log_top", ResourceLocation.withDefaultNamespace("block/birch_log_top"))
                     )))
                     .addLayer(() -> RenderType::cutoutMipped)
-                    .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> 8.0))
+                    .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> BlockStressValues.getImpact(com.simibubi.create.AllBlocks.CRUSHING_WHEEL.get())))
                     .item()
                     .transform(tempCustomItemModel(ResourceLocation.fromNamespaceAndPath("create", "block/crushing_wheel/item"), Map.ofEntries(
                             Map.entry("axis", ResourceLocation.fromNamespaceAndPath(CreateAndertech.MODID, "block/crimschist_axis")),
@@ -482,7 +483,7 @@ public class AllBlocks {
                         Map.entry("mechanical_press_top", ResourceLocation.fromNamespaceAndPath(CreateAndertech.MODID, "block/chronendite_mechanical_press_top")),
                         Map.entry("mechanical_press_bottom", ResourceLocation.fromNamespaceAndPath(CreateAndertech.MODID, "block/chronendite_mechanical_press_bottom"))
                     )))
-                    .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> 8))
+                    .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> BlockStressValues.getImpact(com.simibubi.create.AllBlocks.MECHANICAL_PRESS.get())))
                     .item(AssemblyOperatorBlockItem::new)
                     .transform(tempCustomItemModel(ResourceLocation.fromNamespaceAndPath("create", "block/mechanical_press/item"), Map.ofEntries(
                             Map.entry("8", ResourceLocation.fromNamespaceAndPath(CreateAndertech.MODID, "block/chronendite_mechanical_press_side")),
@@ -512,7 +513,7 @@ public class AllBlocks {
                             .texture("particle", ResourceLocation.fromNamespaceAndPath(CreateAndertech.MODID, "block/chronendite_mixer_base_side"))
                     ))
                     .addLayer(() -> RenderType::cutoutMipped)
-                    .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> 4))
+                    .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> BlockStressValues.getImpact(com.simibubi.create.AllBlocks.MECHANICAL_MIXER.get())))
                     .item(AssemblyOperatorBlockItem::new)
                     .transform(tempCustomItemModel(ResourceLocation.fromNamespaceAndPath("create", "block/mechanical_mixer/item"), Map.ofEntries(
                             Map.entry("1_2", ResourceLocation.fromNamespaceAndPath(CreateAndertech.MODID, "block/warped_cogwheel")),
@@ -534,7 +535,7 @@ public class AllBlocks {
                 Map.entry("particle", ResourceLocation.fromNamespaceAndPath(CreateAndertech.MODID, "block/chronendite_gearbox")),
                 Map.entry("gearbox", ResourceLocation.fromNamespaceAndPath(CreateAndertech.MODID, "block/chronendite_gearbox"))
             )))
-            .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> 4))
+            .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> BlockStressValues.getImpact(com.simibubi.create.AllBlocks.MECHANICAL_DRILL.get())))
             .onRegister(movementBehaviour(new ChronenditeDrillMovementBehaviour()))
             .item()
             .tag(AllTags.AllItemTags.CONTRAPTION_CONTROLLED.tag)
@@ -553,7 +554,7 @@ public class AllBlocks {
             .properties(p -> p.mapColor(MapColor.SAND))
             .transform(axeOrPickaxe())
             .blockstate(new BlockStateGenerators.Saw()::generate)
-            .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> 4))
+            .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> BlockStressValues.getImpact(com.simibubi.create.AllBlocks.MECHANICAL_SAW.get())))
             .onRegister(movementBehaviour(new ChronenditeSawMovementBehaviour()))
             .addLayer(() -> RenderType::cutoutMipped)
             .item()
@@ -582,7 +583,7 @@ public class AllBlocks {
                     Map.entry("gearbox", ResourceLocation.fromNamespaceAndPath(CreateAndertech.MODID, "block/chronendite_gearbox")),
                     Map.entry("andesite_casing_short", ResourceLocation.fromNamespaceAndPath(CreateAndertech.MODID, "block/chronendite_casing_short"))
             )))
-            .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> 4.0))
+            .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> BlockStressValues.getImpact(com.simibubi.create.AllBlocks.DEPLOYER.get())))
             .onRegister(movementBehaviour(new DeployerMovementBehaviour()))
             .onRegister(interactionBehaviour(new DeployerMovingInteraction()))
             .item(AssemblyOperatorBlockItem::new)
@@ -621,7 +622,7 @@ public class AllBlocks {
                     .properties(p -> p.mapColor(MapColor.SAND))
                     .transform(axeOrPickaxe())
                     .transform(VariousBuilders.chronenditeBearing("chronendite_mechanical", "chronendite_gearbox"))
-                    .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> 4))
+                    .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> BlockStressValues.getImpact(com.simibubi.create.AllBlocks.MECHANICAL_BEARING.get())))
                     .tag(AllTags.AllBlockTags.SAFE_NBT.tag)
                     .onRegister(movementBehaviour(new StabilizedBearingMovementBehaviour()))
                     .register();
@@ -632,7 +633,7 @@ public class AllBlocks {
                     .properties(p -> p.mapColor(MapColor.SAND))
                     .transform(axeOrPickaxe())
                     .blockstate(horizontalBlockProvider(true))
-                    .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> 4))
+                    .onRegister(block -> BlockStressValues.IMPACTS.register(block, CAAllConfigs.MECHANICAL_SPOUT_IMPACT::get))
                     .item(AssemblyOperatorBlockItem::new)
                     .transform(ModelGen.customItemModel())
                     .register();
@@ -643,7 +644,7 @@ public class AllBlocks {
                 .properties(p -> p.mapColor(MapColor.TERRACOTTA_PURPLE).noOcclusion())
                 .transform(axeOrPickaxe())
                 .tag(AllTags.AllBlockTags.SAFE_NBT.tag)
-                .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> 0))
+                .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> BlockStressValues.getImpact(com.simibubi.create.AllBlocks.ROTATION_SPEED_CONTROLLER.get())))
                 .blockstate(new BlockStateGenerators.SpeedController()::generate)
                 .item()
                 .transform(tempCustomItemModel(ResourceLocation.fromNamespaceAndPath("create", "block/rotation_speed_controller/item"),Map.ofEntries(
@@ -671,7 +672,7 @@ public class AllBlocks {
                             Map.entry("8", ResourceLocation.fromNamespaceAndPath(CreateAndertech.MODID, "block/smooth_birch_log_top")),
                             Map.entry("particle", ResourceLocation.fromNamespaceAndPath(CreateAndertech.MODID, "block/chronendite_casing"))
                     )))
-                    .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> 2.0))
+                    .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> BlockStressValues.getImpact(com.simibubi.create.AllBlocks.MECHANICAL_CRAFTER.get())))
                     .onRegister(CreateRegistrate.connectedTextures(OCCrafterCTBehaviour::new))
                     .addLayer(() -> RenderType::cutoutMipped)
                     .item()
@@ -699,7 +700,7 @@ public class AllBlocks {
                             )))
                             .rotationX(s.getValue(ChronenditeArmBlock.CEILING) ? 180 : 0)
                             .build()))
-            .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> 2.0))
+            .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> BlockStressValues.getImpact(com.simibubi.create.AllBlocks.MECHANICAL_ARM.get())))
             .item(ArmItem::new)
             .transform(tempCustomItemModel(ResourceLocation.fromNamespaceAndPath("create", "block/mechanical_arm/item"), Map.ofEntries(
                     Map.entry("4", ResourceLocation.fromNamespaceAndPath(CreateAndertech.MODID, "block/chronendite_flywheel")),
@@ -715,7 +716,7 @@ public class AllBlocks {
             .transform(pickaxeOnly())
             .blockstate(BlockStateGen.directionalAxisBlockProvider())
             .onRegister(CreateRegistrate.blockModel(() -> PipeAttachmentModel::withAO))
-            .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> 4.0))
+            .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> BlockStressValues.getImpact(com.simibubi.create.AllBlocks.MECHANICAL_PUMP.get())))
             .item()
             .transform(ModelGen.customItemModel())
             .register();
@@ -728,6 +729,17 @@ public class AllBlocks {
             .addLayer(() -> RenderType::cutoutMipped)
             .item(InfusionVatItem::new)
             .model(AssetLookup.customBlockItemModel("_", "block_single"))
+            .build()
+            .register();
+
+    public static final BlockEntry<CrimschistMechanicalBatteryBlock> CRIMSCHIST_MECHANICAL_BATTERY = REGISTRATE.block("crimschist_mechanical_battery", CrimschistMechanicalBatteryBlock::new)
+            .initialProperties(SharedProperties::stone)
+            .properties(p -> p.noOcclusion()
+                    .mapColor(MapColor.PODZOL))
+            .blockstate(new BlockStateGenerators.MechanicalBattery()::generate)
+            .addLayer(() -> RenderType::cutoutMipped)
+            .item()
+            .model(AssetLookup::customItemModel)
             .build()
             .register();
 

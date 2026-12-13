@@ -56,6 +56,8 @@ public class CreateAndertech {
         CAAllParticleTypes.register(modEventBus);
         CAAllArmInteractionPointTypes.register(modEventBus);
         CAAllSoundEvents.register(modEventBus);
+
+        CAAllConfigs.register(modContainer);
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (ExampleMod) to respond directly to events.
         // Do not add this line if there are no @SubscribeEvent-annotated functions in this class, like onServerStarting() below.

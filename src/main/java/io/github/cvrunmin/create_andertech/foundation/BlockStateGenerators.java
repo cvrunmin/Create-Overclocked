@@ -14,6 +14,7 @@ import io.github.cvrunmin.create_andertech.CreateAndertech;
 import io.github.cvrunmin.create_andertech.content.decoration.GirderEncasedCrimschistShaftBlock;
 import io.github.cvrunmin.create_andertech.content.fluids.infusion_vat.InfusionVatBlock;
 import io.github.cvrunmin.create_andertech.content.fluids.tank.CrimschistFluidTankBlock;
+import io.github.cvrunmin.create_andertech.content.kinetics.battery.CrimschistMechanicalBatteryBlock;
 import io.github.cvrunmin.create_andertech.content.kinetics.belt.OCBeltBlock;
 import io.github.cvrunmin.create_andertech.content.kinetics.chainDrive.CrimschistChainDriveBlock;
 import io.github.cvrunmin.create_andertech.content.kinetics.motor.CreativeOCMotorBlock;
@@ -24,6 +25,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder;
@@ -513,6 +515,30 @@ public class BlockStateGenerators {
                     Map.entry("particle", ResourceLocation.parse("create_andertech:block/crimschist_fluid_tank"))
             ));
             return AssetLookup.partialBaseModel(ctx, prov, modelName);
+        }
+    }
+
+    public static class MechanicalBattery extends SpecialBlockStateGen{
+
+        @Override
+        protected int getXRotation(BlockState state) {
+            Direction.Axis axis = state.getValue(BlockStateProperties.AXIS);
+            return axis == Direction.Axis.Y ? 0 : 90;
+        }
+
+        @Override
+        protected int getYRotation(BlockState state) {
+            Direction.Axis axis = state.getValue(BlockStateProperties.AXIS);
+            return axis == Direction.Axis.X ? 90 : axis == Direction.Axis.Z ? 180 : 0;
+        }
+
+        @Override
+        public <T extends Block> ModelFile getModel(DataGenContext<Block, T> ctx, RegistrateBlockstateProvider prov, BlockState state) {
+            var powered = state.getValue(CrimschistMechanicalBatteryBlock.POWERED);
+            var energyLevel = state.getValue(CrimschistMechanicalBatteryBlock.LEVEL);
+            return prov.models().getBuilder("block/crimschist_mechanical_battery/block_" + (powered ? "on" : "off") + "_" + energyLevel)
+                    .parent(prov.models().getExistingFile(prov.modLoc("block/crimschist_mechanical_battery/block")))
+                    .texture("side", prov.modLoc("block/mechanical_battery/side_" + (powered ? "on" : "off") + "_" + energyLevel));
         }
     }
 }

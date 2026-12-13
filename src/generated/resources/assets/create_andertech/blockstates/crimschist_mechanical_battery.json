@@ -1,0 +1,134 @@
+{
+  "variants": {
+    "axis=x,level=0,powered=false": {
+      "model": "create_andertech:block/crimschist_mechanical_battery/block_off_0",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,level=0,powered=true": {
+      "model": "create_andertech:block/crimschist_mechanical_battery/block_on_0",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,level=1,powered=false": {
+      "model": "create_andertech:block/crimschist_mechanical_battery/block_off_1",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,level=1,powered=true": {
+      "model": "create_andertech:block/crimschist_mechanical_battery/block_on_1",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,level=2,powered=false": {
+      "model": "create_andertech:block/crimschist_mechanical_battery/block_off_2",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,level=2,powered=true": {
+      "model": "create_andertech:block/crimschist_mechanical_battery/block_on_2",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,level=3,powered=false": {
+      "model": "create_andertech:block/crimschist_mechanical_battery/block_off_3",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,level=3,powered=true": {
+      "model": "create_andertech:block/crimschist_mechanical_battery/block_on_3",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,level=4,powered=false": {
+      "model": "create_andertech:block/crimschist_mechanical_battery/block_off_4",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,level=4,powered=true": {
+      "model": "create_andertech:block/crimschist_mechanical_battery/block_on_4",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,level=0,powered=false": {
+      "model": "create_andertech:block/crimschist_mechanical_battery/block_off_0"
+    },
+    "axis=y,level=0,powered=true": {
+      "model": "create_andertech:block/crimschist_mechanical_battery/block_on_0"
+    },
+    "axis=y,level=1,powered=false": {
+      "model": "create_andertech:block/crimschist_mechanical_battery/block_off_1"
+    },
+    "axis=y,level=1,powered=true": {
+      "model": "create_andertech:block/crimschist_mechanical_battery/block_on_1"
+    },
+    "axis=y,level=2,powered=false": {
+      "model": "create_andertech:block/crimschist_mechanical_battery/block_off_2"
+    },
+    "axis=y,level=2,powered=true": {
+      "model": "create_andertech:block/crimschist_mechanical_battery/block_on_2"
+    },
+    "axis=y,level=3,powered=false": {
+      "model": "create_andertech:block/crimschist_mechanical_battery/block_off_3"
+    },
+    "axis=y,level=3,powered=true": {
+      "model": "create_andertech:block/crimschist_mechanical_battery/block_on_3"
+    },
+    "axis=y,level=4,powered=false": {
+      "model": "create_andertech:block/crimschist_mechanical_battery/block_off_4"
+    },
+    "axis=y,level=4,powered=true": {
+      "model": "create_andertech:block/crimschist_mechanical_battery/block_on_4"
+    },
+    "axis=z,level=0,powered=false": {
+      "model": "create_andertech:block/crimschist_mechanical_battery/block_off_0",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,level=0,powered=true": {
+      "model": "create_andertech:block/crimschist_mechanical_battery/block_on_0",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,level=1,powered=false": {
+      "model": "create_andertech:block/crimschist_mechanical_battery/block_off_1",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,level=1,powered=true": {
+      "model": "create_andertech:block/crimschist_mechanical_battery/block_on_1",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,level=2,powered=false": {
+      "model": "create_andertech:block/crimschist_mechanical_battery/block_off_2",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,level=2,powered=true": {
+      "model": "create_andertech:block/crimschist_mechanical_battery/block_on_2",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,level=3,powered=false": {
+      "model": "create_andertech:block/crimschist_mechanical_battery/block_off_3",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,level=3,powered=true": {
+      "model": "create_andertech:block/crimschist_mechanical_battery/block_on_3",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,level=4,powered=false": {
+      "model": "create_andertech:block/crimschist_mechanical_battery/block_off_4",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,level=4,powered=true": {
+      "model": "create_andertech:block/crimschist_mechanical_battery/block_on_4",
+      "x": 90,
+      "y": 180
+    }
+  }
+}

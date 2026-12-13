@@ -2,8 +2,6 @@ package io.github.cvrunmin.create_andertech.index;
 
 import com.simibubi.create.content.contraptions.bearing.BearingVisual;
 import com.simibubi.create.content.kinetics.base.*;
-import com.simibubi.create.content.kinetics.mechanicalArm.ArmRenderer;
-import com.simibubi.create.content.kinetics.mechanicalArm.ArmVisual;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
 import dev.engine_room.flywheel.lib.model.Models;
 import io.github.cvrunmin.create_andertech.content.contraptions.actors.harvester.CrimschistHarvesterBlockEntity;
@@ -17,6 +15,8 @@ import io.github.cvrunmin.create_andertech.content.fluids.pump.CrimschistPumpRen
 import io.github.cvrunmin.create_andertech.content.fluids.tank.CrimschistFluidTankBlockEntity;
 import io.github.cvrunmin.create_andertech.content.fluids.tank.CrimschistFluidTankRenderer;
 import io.github.cvrunmin.create_andertech.content.kinetics.CrimschistShaftVisual;
+import io.github.cvrunmin.create_andertech.content.kinetics.battery.CrimschistMechanicalBatteryBlockEntity;
+import io.github.cvrunmin.create_andertech.content.kinetics.battery.CrimschistMechanicalBatteryRenderer;
 import io.github.cvrunmin.create_andertech.content.kinetics.belt.OCBeltBlockEntity;
 import io.github.cvrunmin.create_andertech.content.kinetics.belt.OCBeltRenderer;
 import io.github.cvrunmin.create_andertech.content.kinetics.belt.OCBeltVisual;
@@ -269,6 +269,13 @@ public class AllBlockEntityTypes {
             .blockEntity("crimschist_harvester", CrimschistHarvesterBlockEntity::new)
             .validBlock(AllBlocks.CRIMSCHIST_HARVESTER)
             .renderer(() -> CrimschistHarvesterRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<CrimschistMechanicalBatteryBlockEntity> MECHANICAL_BATTERY = REGISTRATE
+            .blockEntity("crimschist_mechanical_battery", CrimschistMechanicalBatteryBlockEntity::new)
+            .visual(() -> CrimschistShaftVisual::new)
+            .validBlock(AllBlocks.CRIMSCHIST_MECHANICAL_BATTERY)
+            .renderer(() -> CrimschistMechanicalBatteryRenderer::new)
             .register();
 
     public static void register(){}
