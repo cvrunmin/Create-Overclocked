@@ -51,6 +51,13 @@ public class CADataGen {
             provider.add(CreateAndertech.MODID + ".tooltip.differential.misconfigured", "Misconfigured Differential");
             provider.add(CreateAndertech.MODID + ".tooltip.differential.misconfigured.hint", "It appears that this %1$s has _too many_ outputs, or _no_ inputs.");
 
+            provider.add(CreateAndertech.MODID + ".kinetics.mechanicalBattery.dischargeRate", "Discharge Rate");
+            provider.add(CreateAndertech.MODID + ".mechanical_battery.discharge_mode.efficient", "Efficient");
+            provider.add(CreateAndertech.MODID + ".mechanical_battery.discharge_mode.balanced", "Balanced");
+            provider.add(CreateAndertech.MODID + ".mechanical_battery.discharge_mode.performance", "Performance");
+            provider.add(CreateAndertech.MODID + ".tooltip.battery.storedStress", "Stored Stress:");
+            provider.add(CreateAndertech.MODID + ".generic.unit.storedStress", "su min");
+
             provider.add(CreateAndertech.MODID + ".recipe.infusing", "Infusing");
             provider.add(CreateAndertech.MODID + ".recipe.assembly.stirring", "Stir");
 

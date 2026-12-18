@@ -6,6 +6,7 @@ import io.github.cvrunmin.create_andertech.index.AllBlockEntityTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
@@ -16,13 +17,13 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 
-import java.util.function.Supplier;
-
 /**
- * Crimschist-grade stress battery.
+ * Crimschist-grade kinetic stress battery.
  *
- * <p>The block is not registered yet, so it receives its block entity type through the constructor.
- * When registration happens, reference the type from {@code AllBlockEntityTypes} here.</p>
+ * <p>Batteries that are adjacent along their rotation axis and share the same axis form one group.
+ * If any battery of a group receives a redstone signal, every battery of that group is activated
+ * (i.e. switched into discharge mode). Group activation and the source hand-off live in the block
+ * entity; the {@link #POWERED} property mirrors the resulting active state for models and rendering.</p>
  */
 public class CrimschistMechanicalBatteryBlock extends RotatedPillarKineticBlock
         implements IBE<CrimschistMechanicalBatteryBlockEntity> {
@@ -62,10 +63,17 @@ public class CrimschistMechanicalBatteryBlock extends RotatedPillarKineticBlock
                                 BlockPos neighborPos, boolean isMoving) {
         if (level.isClientSide)
             return;
+        withBlockEntityDo(level, pos, CrimschistMechanicalBatteryBlockEntity::onNeighborChanged);
+    }
 
-        boolean selfPowered = level.hasNeighborSignal(pos);
-        if (selfPowered != state.getValue(POWERED))
-            level.setBlock(pos, state.setValue(POWERED, selfPowered), Block.UPDATE_CLIENTS);
+    @Override
+    public BlockState updateAfterWrenched(BlockState newState, UseOnContext context) {
+        BlockState result = super.updateAfterWrenched(newState, context);
+        if (context.getLevel().isClientSide)
+            return result;
+        if (context.getLevel().getBlockEntity(context.getClickedPos()) instanceof CrimschistMechanicalBatteryBlockEntity battery)
+            return battery.onWrenchedRotation(result);
+        return result;
     }
 
     @Override
